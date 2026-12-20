@@ -56,6 +56,12 @@
       <div class="cols">
         <div class="col">
           <h3>Parcours</h3>
+          <p>{{ practice.background_intro }}</p>
+          <ul class="positions">
+            {% for position in practice.positions %}
+              <li>{{ position }}</li>
+            {% endfor %}
+          </ul>
           {% for paragraph in practice.background %}
             <p>{{ paragraph }}</p>
           {% endfor %}
