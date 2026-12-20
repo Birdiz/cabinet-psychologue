@@ -52,12 +52,15 @@
 
   <section class="section" aria-labelledby="cabinet-titre">
     <div class="section__inner section__inner--wide">
-      <h2 class="center" id="cabinet-titre">Le cabinet</h2>
+      <div class="cabinet__head">
+        <span class="mask mask--mark" aria-hidden="true"></span>
+        <h2 id="cabinet-titre">Le cabinet</h2>
+      </div>
       <div class="cols">
         <div class="col">
           <h3>Parcours</h3>
           <p>{{ practice.background_intro }}</p>
-          <ul class="positions">
+          <ul class="timeline">
             {% for position in practice.positions %}
               <li>{{ position }}</li>
             {% endfor %}
@@ -66,9 +69,10 @@
             <p>{{ paragraph }}</p>
           {% endfor %}
         </div>
-        <div class="col">
+        <div class="arch">
           <h3>L’approche</h3>
           <p>{{ practice.approach }}</p>
+          {% include "meadow.svg" %}
         </div>
       </div>
     </div>
