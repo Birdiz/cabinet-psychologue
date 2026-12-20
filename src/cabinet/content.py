@@ -17,6 +17,8 @@ class Practice:
     city: str
     intro: str
     lead: str
+    background_intro: str
+    positions: tuple[str, ...]
     background: tuple[str, ...]
     approach: str
     audience: str
@@ -40,24 +42,30 @@ PRACTICE = Practice(
     city="Saales",
     intro="Approche centrée sur la personne",
     lead="Consultations de psychologie pour adultes et adolescents à la Maison de Services de Saales.",
+    background_intro=(
+        "Après un master en psychologie obtenu en Allemagne et reconnu en France, j’ai exercé "
+        "plusieurs années dans des structures variées, auprès de publics différents et avec "
+        "diverses approches thérapeutiques\u00a0:"
+    ),
+    positions=(
+        "MEDIAN Klinik Mühlengrund (Reinhardshausen, Allemagne)",
+        "Maison d’enfance de la Combe (Senones)",
+        "La Louvière, clinique de réhabilitation (Senones)",
+        "Résidence de Saales (MAS et EHPAD), où j’exerce aujourd’hui aussi",
+    ),
     background=(
         (
-            "Après un master en psychologie obtenu en Allemagne et reconnu en France, j’ai exercé "
-            "plusieurs années dans des structures variées, auprès de publics différents et avec "
-            "diverses approches thérapeutiques : à la MEDIAN Klinik Mühlengrund (Reinhardshausen, "
-            "Allemagne), puis à la Maison d’enfance de la Combe et à la clinique de réhabilitation "
-            "de Senones. J’exerce aujourd’hui aussi à la Résidence de Saales."
+            "Formée à l’approche centrée sur la personne auprès de la Gesellschaft für angewandte "
+            "Psychologie de Marburg, je me suis installée comme psychologue libérale."
         ),
         (
-            "Formée à l’approche centrée sur la personne auprès de la Gesellschaft für angewandte "
-            "Psychologie de Marburg, je me suis installée comme psychologue libérale. J’ai également "
-            "suivi trois ans de formation à l’École lyonnaise de plantes médicinales et savoirs "
-            "naturels."
+            "Passionnée par l’herboristerie, j’ai approfondi mes connaissances pendant trois ans "
+            "de formation à l’École lyonnaise de plantes médicinales et savoirs naturels."
         ),
     ),
     approach=(
-        "Mon approche est avant tout humaine : les ressources se trouvent chez la personne. "
-        "La thérapie est un travail d’équipe entre la psychothérapeute et la personne qui "
+        "Mon approche est avant tout humaniste\u00a0: les ressources se trouvent chez la personne. "
+        "La thérapie est un «\u00a0travail d’équipe\u00a0» entre la psychothérapeute et la personne qui "
         "consulte. Selon les besoins qui apparaissent au fil de la thérapie, j’intègre des "
         "éléments des thérapies cognitives et comportementales, de l’approche systémique et "
         "de l’approche psychodynamique."
