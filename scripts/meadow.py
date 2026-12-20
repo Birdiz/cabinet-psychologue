@@ -3,7 +3,7 @@
 Writes src/cabinet/templates/meadow.svg, which index.html includes inline. Run from the
 repository root after changing the drawing:
 
-    uv run python scripts/meadow.py
+    make meadow
 
 The page's CSS styles the drawing by class (`.meadow .st`, `.lf`, `.vn`, `.fl`, `.fc`) and
 colours it with currentColor, so the file holds shapes only. Stroke widths are SVG attributes,

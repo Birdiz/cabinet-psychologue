@@ -8,7 +8,7 @@ IMAGE      ?= $(PKG)
 ENV_FILE := $(if $(wildcard .env),--env-file .env)
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev test lint fmt typecheck check preflight docker-build up watch down clean
+.PHONY: help install dev meadow test lint fmt typecheck check preflight docker-build up watch down clean
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -21,6 +21,9 @@ install: ## Create the venv and install all dependencies (incl. dev)
 
 dev: ## Run the app with auto-reload on http://localhost:8000
 	uv run $(ENV_FILE) uvicorn $(APP_MODULE) --reload
+
+meadow: ## Redraw the arch's meadow (templates/meadow.svg) from scripts/meadow.py
+	uv run python scripts/meadow.py
 
 ## --- Quality ---------------------------------------------------------------
 
