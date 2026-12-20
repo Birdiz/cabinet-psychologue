@@ -90,7 +90,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius
 .facts__note{color:var(--muted)}
 
 /* Access */
-.access{position:relative;overflow:clip;background:var(--band);color:var(--on-band);padding:clamp(44px,7vw,88px) var(--pad)}
+.access{position:relative;overflow:hidden;overflow:clip;background:var(--band);color:var(--on-band);padding:clamp(44px,7vw,88px) var(--pad)}
 .access .mask{position:absolute;right:-40px;bottom:-50px;width:clamp(200px,28vw,360px);aspect-ratio:1;opacity:.22;background:var(--on-band)}
 .access .section__inner{position:relative}
 .access h2{color:var(--on-band)}
