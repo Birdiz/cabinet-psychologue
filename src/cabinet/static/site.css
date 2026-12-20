@@ -135,7 +135,11 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius
 /* Motion: visible but calm, and none at all for visitors who ask for reduced motion.
    Entrance and reveals use `translate`/`scale` and the sway uses `rotate`, so they compose
    on the same element without overriding each other. */
+/* Scroll triggers for the section entrances below; registered so they can be animated. */
+@property --in{syntax:"<integer>";inherits:true;initial-value:0}
+@property --arch-in{syntax:"<integer>";inherits:true;initial-value:0}
 @media (prefers-reduced-motion:no-preference){
+  :root{--ease:cubic-bezier(.2,.7,.3,1)}
   a,.phone,.button{transition:color .2s ease,background-color .2s ease,border-color .2s ease,text-decoration-thickness .2s ease,translate .25s ease,box-shadow .25s ease}
   .phone:hover,.button:hover{translate:0 -2px;box-shadow:0 8px 18px -6px rgb(45 36 32 / .35)}
   .phone:active,.button:active{translate:0 0;box-shadow:none}
@@ -150,8 +154,83 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius
   @supports (animation-timeline:view()){
     @keyframes reveal{from{opacity:0;translate:0 48px;scale:.97}}
     @keyframes reveal-item{from{opacity:0;translate:0 18px}}
-    .slots,.section__inner{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    .slots,.access .section__inner{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
     /* Each row has its own view timeline, so rows appear one after another while scrolling. */
-    .day,.fact{animation:reveal-item linear both;animation-timeline:view();animation-range:entry 0% cover 18%}
+    .day{animation:reveal-item linear both;animation-timeline:view();animation-range:entry 0% cover 18%}
+
+    /* Le cabinet and Consultations: scroll only *triggers* the entrance, then it plays in time.
+       A scrubbed reveal on these long blocks finished at the bottom edge of the screen, before
+       the eye got there. Here a view timeline flips --in (or --arch-in) from 0 to 1 once the
+       block's top is a fifth of the screen in, and style queries on that value start staggered
+       transitions. Without style queries neither state applies and everything stays visible. */
+    @keyframes arm{to{--in:1}}
+    @keyframes arm-arch{to{--arch-in:1}}
+    .section .section__inner,.col,.facts{animation:arm linear both;animation-timeline:view();animation-range:cover 20vh cover calc(20vh + 1px)}
+    /* The arch sits far below the career column on phones, so it has its own trigger. */
+    .cols{timeline-scope:--arch;animation:arm-arch linear both;animation-timeline:--arch;animation-range:cover 20vh cover calc(20vh + 1px)}
+    .arch{view-timeline:--arch;clip-path:inset(0)}
+
+    .cabinet__head::after{transform-origin:left}
+    .timeline::before{transform-origin:top}
+    /* Rules drawn as backgrounds so they can grow from the left. */
+    .fact,.fact:last-child{border-color:transparent;background:linear-gradient(var(--line) 0 0) 0 0/100% 1px no-repeat border-box}
+    .fact:last-child{background:linear-gradient(var(--line) 0 0) 0 0/100% 1px no-repeat border-box,linear-gradient(var(--line) 0 0) 0 100%/100% 1px no-repeat border-box}
+
+    /* Stagger, as delays in seconds. */
+    .cabinet__head h2{--d:.08s}
+    .cabinet__head::after{--d:.15s;--dur:1.4s}
+    .col>h3{--d:.12s}
+    .col>p:nth-child(2){--d:.22s}
+    .timeline::before{--d:.35s;--dur:1.6s}
+    .timeline li:nth-child(1){--d:.45s}
+    .timeline li:nth-child(2){--d:.65s}
+    .timeline li:nth-child(3){--d:.85s}
+    .timeline li:nth-child(n+4){--d:1.05s}
+    .col>p:nth-child(4){--d:1.2s}
+    .col>p:nth-child(n+5){--d:1.3s}
+    .arch{--d:.05s;--dur:1.4s}
+    .arch>h3{--d:.55s}
+    .arch>p{--d:.7s}
+    .arch>.meadow{--d:.85s;--dur:1.6s}
+    .fact:nth-child(1){--d:.1s}
+    .fact:nth-child(2){--d:.22s}
+    .fact:nth-child(3){--d:.34s}
+    .fact:nth-child(4){--d:.46s}
+    .fact:nth-child(n+5){--d:.58s}
+    .fact dd{--d-extra:.1s}
+    .facts__note{--d:.8s}
+    .facts__note:last-child{--d:.95s}
+
+    /* Hidden until triggered. Leaving the trigger (scrolling back up) fades out quickly, without the stagger. */
+    @container style(--in:0){
+      .cabinet__head .mask,.cabinet__head h2,.section h2.center,.facts__note,.col>h3,.col>p,.timeline li,.fact dt,.fact dd{opacity:0;transition:opacity .3s ease,translate 0s .3s,rotate 0s .3s,scale 0s .3s}
+      .cabinet__head .mask{rotate:-70deg;scale:.4}
+      .cabinet__head h2{translate:-20px 0}
+      .section h2.center,.col>h3,.col>p,.facts__note{translate:0 22px}
+      .timeline li{translate:-18px 0}
+      .timeline li::before{scale:0}
+      .fact dt{translate:-28px 0}
+      .fact dd{translate:28px 0}
+      .cabinet__head::after{scale:0 1;transition:scale .3s ease}
+      .timeline::before{scale:1 0;transition:scale .3s ease}
+      .fact{background-size:0 1px;transition:background-size .3s ease}
+      .fact:last-child{background-size:0 1px,0 1px}
+    }
+    @container style(--arch-in:0){
+      .arch{opacity:0;clip-path:inset(100% 0 0 0);transition:opacity .3s ease,clip-path 0s .3s}
+      .arch>*{opacity:0;translate:0 24px;transition:opacity .3s ease,translate 0s .3s}
+    }
+    .cabinet__head .mask,.cabinet__head h2,.cabinet__head::after,.section h2.center,.facts__note,.col>h3,.col>p,.timeline::before,.timeline li,.fact,.fact dt,.fact dd,.arch,.arch>*{
+      --t:calc(var(--d,0s) + var(--d-extra,0s));
+      --enter:opacity .8s var(--ease) var(--t),translate 1s var(--ease) var(--t),rotate var(--dur,1.2s) var(--ease) var(--t),scale var(--dur,1.2s) var(--ease) var(--t),background-size 1s var(--ease) var(--t),clip-path var(--dur,1.2s) var(--ease) var(--t);
+    }
+    @container style(--in:1){
+      .cabinet__head .mask,.cabinet__head h2,.cabinet__head::after,.section h2.center,.facts__note,.col>h3,.col>p,.timeline::before,.timeline li,.fact,.fact dt,.fact dd{transition:var(--enter)}
+      /* The dots pop slightly past full size, like a seal. */
+      .timeline li::before{transition:scale .5s cubic-bezier(.34,1.6,.64,1) calc(var(--d,0s) + .15s)}
+    }
+    @container style(--arch-in:1){
+      .arch,.arch>*{transition:var(--enter)}
+    }
   }
 }
