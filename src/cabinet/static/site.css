@@ -146,10 +146,10 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius
 
   @keyframes rise{from{opacity:0;translate:0 32px;filter:blur(6px)}}
   @keyframes sway{25%{rotate:-6deg}75%{rotate:6deg}}
-  .hero>*{animation:rise 1s cubic-bezier(.2,.7,.3,1) both}
+  .hero>*{animation:rise 1s var(--ease) both}
   .hero h1{animation-delay:.15s}
   .hero p{animation-delay:.3s}
-  .hero .mask{transform-origin:50% 90%;animation:rise 1s cubic-bezier(.2,.7,.3,1) both,sway 9s ease-in-out 1s infinite}
+  .hero .mask{transform-origin:50% 90%;animation:rise 1s var(--ease) both,sway 9s ease-in-out 1s infinite}
 
   @supports (animation-timeline:view()){
     @keyframes reveal{from{opacity:0;translate:0 48px;scale:.97}}
